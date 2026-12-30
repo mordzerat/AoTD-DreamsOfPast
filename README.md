@@ -1,13 +1,15 @@
 # Ashes of the Domain — Dreams of Past
 
+**Unofficial fork** maintained by [mordzerat](https://github.com/mordzerat/AoTD-DreamsOfPast). Original mod by [Kaysaar](https://github.com/Kaysaar/AoTD-DreamsOfPast).
+
 Recover a cryosleeper or the Ark and awaken its passengers at a colony. Track their progress and rewards in Intel.
 
-[Download 3.1.1](https://github.com/mordzerat/AoTD-DreamsOfPast/releases/tag/v3.1.1) · Starsector 0.98.5a-RC10 · Original mod by [Kaysaar](https://github.com/Kaysaar/AoTD-DreamsOfPast)
+[Download 3.1.2](https://github.com/mordzerat/AoTD-DreamsOfPast/releases/tag/v3.1.2) · Starsector 0.98.5a-RC10
 
 ## Installation
 
 1. Close Starsector and move any previous copy of Dreams of Past out of `mods`.
-2. Extract [Ashes.of.The.Domain.-.Dreams.of.Past.zip](https://github.com/mordzerat/AoTD-DreamsOfPast/releases/download/v3.1.1/Ashes.of.The.Domain.-.Dreams.of.Past.zip) into `mods`. Check that `mod_info.json` and `jars/Cryos.jar` are inside the same mod folder.
+2. Extract [Ashes.of.The.Domain.-.Dreams.of.Past.zip](https://github.com/mordzerat/AoTD-DreamsOfPast/releases/download/v3.1.2/Ashes.of.The.Domain.-.Dreams.of.Past.zip) into `mods`. Check that `mod_info.json` and `jars/Cryos.jar` are inside the same mod folder.
 3. Install [LazyLib 3.0+](https://github.com/LazyWizard/lazylib/releases). Enable the mod and its dependencies in the launcher.
 
 Enable [xCORE 1.1.0](https://github.com/mordzerat/xCORE/releases/tag/v1.1.0) to use additional CPU cores. Calculations run locally when xCORE is unavailable.
