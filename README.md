@@ -4,7 +4,7 @@
 
 Recover a cryosleeper or the Ark and awaken its passengers at a colony. Track their progress and rewards in Intel.
 
-[Download 3.1.2](https://github.com/mordzerat/AoTD-DreamsOfPast/releases/tag/v3.1.2) · Starsector 0.98.5a-RC10
+[Download 3.1.2](https://github.com/mordzerat/AoTD-DreamsOfPast/releases/tag/v3.1.2) · [SHA-256](https://github.com/mordzerat/AoTD-DreamsOfPast/releases/download/v3.1.2/SHA256SUMS.txt) · Starsector 0.98.5a-RC10
 
 ## Installation
 
@@ -14,10 +14,22 @@ Recover a cryosleeper or the Ark and awaken its passengers at a colony. Track th
 
 Enable [xCORE 1.1.0](https://github.com/mordzerat/xCORE/releases/tag/v1.1.0) to use additional CPU cores. Calculations run locally when xCORE is unavailable.
 
-## Awakening progress
+## Features
+
+### Awakening progress
 
 Open the cryosleeper entry in **Intel** to check progress and the estimated time remaining. With xCORE enabled, a worker forecasts the monthly change before you open the report. If colony conditions change, Intel recalculates the estimate locally. The campaign thread still applies population growth and rewards.
 
+## Verification
+
+Run `python tools/verify.py` with Python 3.9 or later to check the manifest, version links and runtime JAR. To check a release, download the ZIP and `SHA256SUMS.txt` into the same folder and pass the ZIP path as the final argument.
+
 ## Development
 
-The release was compiled with Mikohime’s JDK 28 beta, build 29, targeting Java 17. Add Starsector, the mod dependencies and `xCORE.jar` to the compile classpath. Keep xCORE classes out of the mod JAR. Compile the standalone programs in `tests` separately. Run them with assertions enabled (`-ea`) both with and without xCORE. The optional Hands of Demiurge integration requires its API at compile time.
+The release was compiled with Mikohime’s JDK 28 beta, build 29, targeting Java 17.
+
+Add Starsector, the mod dependencies and `xCORE.jar` to the compile classpath. Keep xCORE classes out of the mod JAR.
+
+Compile the standalone programs in `tests` separately. Run them with assertions enabled (`-ea`) both with and without xCORE. The optional Hands of Demiurge integration requires its API at compile time.
+
+Work on `master` in [this fork](https://github.com/mordzerat/AoTD-DreamsOfPast). Keep upstream read-only. Never submit pull requests to the original AoTD repositories or companion libraries.
