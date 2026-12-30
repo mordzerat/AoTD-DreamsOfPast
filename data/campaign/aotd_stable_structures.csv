@@ -1,0 +1,4 @@
+id,creditCost,daysToBuild,pluginClass,totalResourcesNeeded,downgrade,order,
+parked_cryosleeper,0,0,data.stablestructures.ParkedCryosleeperImpl,,,900,
+ark,0,0,data.stablestructures.ArkImpl,,,901,
+derelict_cryosleeper,0,0,data.stablestructures.DerelictCryosleeperImpl,,,902,

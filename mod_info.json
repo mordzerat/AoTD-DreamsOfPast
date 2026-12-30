@@ -1,0 +1,20 @@
+{
+  "id": "Cryo_but_better",
+  "name": "AoTD - Dreams of Past",
+  "author": "Kaysaar",
+  "utility": false,
+  "version": "3.1.1",
+  "description": "Recover a cryosleeper or the Ark and awaken its passengers at a colony. Track their progress and rewards in Intel.",
+  "gameVersion": "0.98.5a-RC10",
+  "jars": [
+    "jars/Cryos.jar"
+  ],
+  "dependencies": [
+    {
+      "id": "lw_lazylib",
+      "name": "LazyLib",
+      "version": "3.0"
+    }
+  ],
+  "modPlugin": "data.plugins.AodCryosleeperPLugin"
+}
