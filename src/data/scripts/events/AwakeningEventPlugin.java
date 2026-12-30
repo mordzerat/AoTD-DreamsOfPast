@@ -37,6 +37,7 @@ public class AwakeningEventPlugin extends BaseEventIntel {
     public AwakeningType type;
     int awakenedSoFar = 0;
     boolean finishedAwakening = false;
+    private transient AwakeningForecast forecast;
     public enum EventType {
         SHIP_BP,
         ITEM,
@@ -356,6 +357,10 @@ public class AwakeningEventPlugin extends BaseEventIntel {
 
             float progres = (float) awakenedSoFar / getPopulationToAwaken();
             setProgress((int) (progres * (float) getMaxProgress()));
+            if (awakenedSoFar < getPopulationToAwaken() && Global.getSettings().getModManager().isModEnabled("xcore")) {
+                if (forecast == null) forecast = new AwakeningForecast();
+                forecast.prepare(awakenedSoFar, tiedMarket.getSize(), getPopulationToAwaken());
+            }
         }
         if(progress>=getMaxProgress()&&!finishedAwakening){
             finishedAwakening = true;
@@ -368,6 +373,8 @@ public class AwakeningEventPlugin extends BaseEventIntel {
 
     @Override
     protected void notifyEnded() {
+        if (forecast != null) forecast.cancel();
+        forecast = null;
         super.notifyEnded();
         rewards.clear();
     }
@@ -437,12 +444,11 @@ public class AwakeningEventPlugin extends BaseEventIntel {
     }
 
     public int getAwakenedPerDay(int size) {
-        float mult = (float) Math.pow(10, size - 1);
-        int multiplier = 2;
-        int toReturn = (int) (multiplier * mult);
-        return toReturn;
+        return AwakeningForecast.rate(size);
     }
     public int getLeftDays() {
+        AwakeningForecast.Estimate estimate = currentEstimate();
+        if (estimate != null) return estimate.daysLeft();
         int soFar= awakenedSoFar;
         int size = tiedMarket.getSize();
         int days = 0;
@@ -460,54 +466,20 @@ public class AwakeningEventPlugin extends BaseEventIntel {
     }
 
     public int getAwakenedInCertainPeriod(int days) {
-        int sofar= awakenedSoFar;
-        int awakened = 0;
-        int awakenedTotalSoFar = awakenedSoFar;
-        int currSize = tiedMarket.getSize();
-        int predictedSizeSoFar = countDivisionsByTen(sofar);
-        if(predictedSizeSoFar>=currSize){
-            currSize = predictedSizeSoFar;
-        }
-        for (int i = 0; i < days; i++) {
-            float perDay = getAwakenedPerDay(currSize);
-            awakened+=perDay;
-            sofar+=perDay;
-            if(countDivisionsByTen(sofar)>=currSize){
-                currSize = countDivisionsByTen(sofar);
-            }
-
-        }
-        return awakened;
+        return AwakeningForecast.project(awakenedSoFar, tiedMarket.getSize(), days);
     }
-    public int getAwakenedMonthly() {
-        int sofar= awakenedSoFar;
-        int awakened = 0;
-        int awakenedTotalSoFar = awakenedSoFar;
-        int currSize = tiedMarket.getSize();
-        int predictedSizeSoFar = countDivisionsByTen(sofar);
-        if(predictedSizeSoFar>=currSize){
-            currSize = predictedSizeSoFar;
-        }
-        for (int i = 0; i < 30; i++) {
-            float perDay = getAwakenedPerDay(currSize);
-            awakened+=perDay;
-            sofar+=perDay;
-            if(countDivisionsByTen(sofar)>=currSize){
-                currSize = countDivisionsByTen(sofar);
-            }
 
-        }
-        if(awakenedSoFar+awakened>=getPopulationToAwaken()){
-            return getPopulationToAwaken()-awakenedSoFar;
-        }
-        return awakened;
+    private AwakeningForecast.Estimate currentEstimate() {
+        return forecast == null ? null : forecast.get(awakenedSoFar, tiedMarket.getSize(), getPopulationToAwaken());
+    }
+
+    public int getAwakenedMonthly() {
+        AwakeningForecast.Estimate estimate = currentEstimate();
+        if (estimate != null) return estimate.monthly();
+        return AwakeningForecast.monthly(awakenedSoFar, tiedMarket.getSize(), getPopulationToAwaken());
     }
     public int getAwakenedPerDay() {
-        int size = tiedMarket.getSize();
-        float mult = (float) Math.pow(10, size - 1);
-        int multiplier = 2;
-        int toReturn = (int) (multiplier * mult);
-        return toReturn;
+        return getAwakenedPerDay(tiedMarket.getSize());
     }
 
     @Override
@@ -531,16 +503,7 @@ public class AwakeningEventPlugin extends BaseEventIntel {
     }
 
     public int countDivisionsByTen(int number) {
-        if (number <= 0) {
-            return 1;
-        }
-
-        int count = 0;
-        while (number >= 10) {
-            number /= 10;
-            count++;
-        }
-        return count;
+        return AwakeningForecast.populationSize(number);
     }
 
 }
