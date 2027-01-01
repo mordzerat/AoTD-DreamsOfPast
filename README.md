@@ -12,7 +12,7 @@ Recover a cryosleeper or the Ark and awaken its passengers at a colony. Track th
 2. Extract [Ashes.of.The.Domain.-.Dreams.of.Past.zip](https://github.com/mordzerat/AoTD-DreamsOfPast/releases/download/v3.1.2/Ashes.of.The.Domain.-.Dreams.of.Past.zip) into `mods`. Check that `mod_info.json` and `jars/Cryos.jar` are inside the same mod folder.
 3. Install [LazyLib 3.0+](https://github.com/LazyWizard/lazylib/releases). Enable the mod and its dependencies in the launcher.
 
-Enable [xCORE 1.1.0](https://github.com/mordzerat/xCORE/releases/tag/v1.1.0) to use additional CPU cores. Calculations run locally when xCORE is unavailable.
+To use additional CPU cores, enable [xCORE](https://github.com/mordzerat/xCORE/releases/latest) 2.2.6 or newer (requires Java 28). Calculations run locally when xCORE is unavailable.
 
 ## Features
 
